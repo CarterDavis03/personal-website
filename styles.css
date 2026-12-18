@@ -253,7 +253,6 @@ details[open] .chevron { transform: rotate(180deg); }
   flex-wrap: wrap;
   gap: .6rem 1.5rem;
   justify-content: center;
-  margin-bottom: .75rem;
 }
 .guide li { color: var(--award); font-weight: 600; }
 .guide span { color: var(--white); font-weight: 400; }

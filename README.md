@@ -27,9 +27,9 @@ All published files and contact details will be public. Check the PDF for inform
 - In `index.html`, edit the profile header, qualifications and footer. Update the title, description and sharing text in the document head if your details change.
 - In `index.html`, the Level 4 results are in the `#progress` section. The Level 3 results are in the `#aat-level-3` dialog, which opens when you select the Certificate in Bookkeeping row.
 - In the relevant `class="assessments"` list, find the assessment abbreviation. To add a mark, replace the status inside the adjacent paragraph with a percentage. For example, change `<p>Awaiting result</p>` to `<p>85%</p>`. That example would display a silver trophy. Use `Pending` for a future assessment and `Awaiting result` after sitting it.
-- The mark is entered only once. `profile.js` selects the icon, colour and screen-reader description. Each AAT results table has a collapsible trophy guide. Trophies are personal milestones.
+- The mark is entered only once. `profile.js` selects the icon, colour and screen-reader description. Each AAT results table has a collapsible trophy guide.
 
-| AAT milestone or status | Indicator |
+| AAT grade or status | Indicator |
 | --- | --- |
 | Distinction | Gold trophy |
 | Merit | Silver trophy |
