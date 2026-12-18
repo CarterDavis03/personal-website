@@ -40,6 +40,14 @@ document.addEventListener("keydown", event => {
   if (event.key === "Escape") clearNotice();
 });
 
+// Older browsers support modal dialogs but not the commandfor attribute.
+if (!("commandForElement" in HTMLButtonElement.prototype)) {
+  for (const button of document.querySelectorAll('[command="show-modal"]')) {
+    const dialog = document.getElementById(button.getAttribute("commandfor"));
+    button.addEventListener("click", () => dialog.showModal());
+  }
+}
+
 function trophyTier(score) {
   if (score >= 90) return "gold";
   if (score >= 80) return "silver";
