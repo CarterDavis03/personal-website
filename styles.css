@@ -196,7 +196,7 @@ h2::before, h2::after {
 }
 .gold { --award: #edc579; }
 .silver { --award: #ccd5e1; }
-.bronze { --award: #dc9c70; }
+.bronze, .medal { --award: #dc9c70; }
 .assessments h3 {
   font-size: 1.06rem;
   font-weight: 600;
@@ -244,18 +244,19 @@ summary:hover { color: var(--white); }
 details[open] .chevron { transform: rotate(180deg); }
 .guide {
   margin: .8rem auto 0;
-  width: min(100%, 30rem);
-  color: var(--muted);
+  width: min(100%, 23rem);
   font-size: .925rem;
 }
 .guide ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .6rem 1.5rem;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: .75rem .25rem;
 }
-.guide li { color: var(--award); font-weight: 600; }
+.guide li { display: flex; flex-direction: column; align-items: center; color: var(--award); font-weight: 600; }
+.guide svg, .degree-year td svg { width: 2.25rem; height: 1.75rem; }
+.guide svg { margin-bottom: .3rem; }
 .guide span { color: var(--white); font-weight: 400; }
+.guide small { font-size: .825rem; font-weight: 400; color: var(--muted); }
 
 /* Qualifications */
 .qualifications { margin-top: 3rem; }
@@ -300,6 +301,7 @@ details[open] .chevron { transform: rotate(180deg); }
 /* Qualification results */
 @media screen {
   :root:has(.results-dialog[open]) { overflow: hidden; }
+  #applied-computing[open] { display: flex; flex-direction: column; }
 }
 .results-dialog {
   width: min(34rem, 92%);
@@ -337,6 +339,34 @@ details[open] .chevron { transform: rotate(180deg); }
 }
 .results-close:hover { background: var(--line); }
 .results-close:focus-visible { outline-offset: -4px; }
+
+/* Applied Computing */
+#applied-computing { width: min(40rem, 92%); }
+#applied-computing h2 { flex: none; text-wrap: balance; }
+.degree-years { overflow-y: auto; margin: .5rem -.5rem 0; padding: .5rem; }
+.degree-year { position: relative; margin-top: 0; scroll-margin-block: .5rem; }
+.degree-year + .degree-year { margin-top: 1.25rem; }
+.degree-year h3 {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  color: var(--gold);
+  font-size: 1.1rem;
+  font-weight: 550;
+}
+.degree-year table { width: 100%; border-collapse: collapse; font-size: .925rem; }
+.degree-year th, .degree-year td { padding: .6rem; font-weight: 400; }
+.degree-year th:first-child { text-align: left; overflow-wrap: anywhere; }
+.degree-year thead {
+  background: #212224;
+  color: var(--muted);
+  border-block: 1px solid var(--line);
+}
+.degree-year thead th:not(:first-child) { width: 20%; }
+.degree-year td svg { color: var(--award, var(--muted)); vertical-align: middle; }
+.degree-year summary { position: absolute; right: 0; top: 0; }
+.degree-year .guide { width: min(100%, 30rem); margin-top: 1.25rem; }
+.degree-year .guide ul { grid-template-columns: repeat(4, 1fr); }
 
 footer {
   border-top: 1px solid var(--line);
@@ -388,7 +418,6 @@ footer span { font-size: .85em; letter-spacing: .08em; margin-left: .2em; }
   .assessments h3 { font-size: 1rem; }
   .assessments h3 span { margin: .25rem 0 .6rem; font-size: .85rem; }
   .scored p { font-size: 1.8rem; }
-  .guide li span { display: block; }
   .qualifications { margin-top: 2rem; }
   .qualifications ul { margin-top: .5rem; padding: 0 .5rem; }
   .qualifications li { grid-template-columns: auto 1fr; gap: .35rem 1rem; align-items: start; }
@@ -399,8 +428,18 @@ footer span { font-size: .85em; letter-spacing: .08em; margin-left: .2em; }
   footer { margin-top: 1.5rem; }
 }
 
+@media (max-width: 20rem) {
+  .degree-year + .degree-year { margin-top: .75rem; }
+  .degree-year .guide small { font-size: .75rem; }
+}
+
+@media (max-width: 19rem) {
+  .degree-year .guide ul { grid-template-columns: repeat(2, 1fr); }
+}
+
 @media (max-height: 25rem) {
   .results-dialog { padding-block: 1.5rem 1rem; }
+  .degree-years { margin-block: 0 -.5rem; }
   .results-dialog h2 { margin-inline: 2.5rem; font-size: 1.65rem; }
   .results-dialog .assessments { margin-block: .6rem .25rem; }
 }

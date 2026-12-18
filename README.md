@@ -1,6 +1,6 @@
 # Carter Davis AATQB
 
-A one-page CV for GitHub Pages. HTML keeps the profile and results available to readers and search engines. CSS handles layout and printing. A small JavaScript file connects the three contact controls and assigns trophies. The site has no build step, package manager, third-party requests or server-side code.
+A one-page CV for GitHub Pages. HTML keeps the profile and results available to readers and search engines. CSS handles layout and printing. A small JavaScript file connects the three contact controls and displays the awards set in HTML. The site has no build step, package manager, third-party requests or server-side code.
 
 ## Run locally
 
@@ -26,19 +26,36 @@ All published files and contact details will be public. Check the PDF for inform
 
 - In `index.html`, edit the profile header, qualifications and footer. Update the title, description and sharing text in the document head if your details change.
 - In `index.html`, the Level 4 results are in the `#progress` section. The Level 3 results are in the `#aat-level-3` dialog, which opens when you select the Certificate in Bookkeeping row.
-- In the relevant `class="assessments"` list, find the assessment abbreviation. To add a mark, replace the status inside the adjacent paragraph with a percentage. For example, change `<p>Awaiting result</p>` to `<p>85%</p>`. That example would display a silver trophy. Use `Pending` for a future assessment and `Awaiting result` after sitting it.
-- The mark is entered only once. `profile.js` selects the icon, colour and screen-reader description. Each AAT results table has a collapsible trophy guide.
+- Set the displayed mark and the award separately. Changing the percentage alone leaves the award unchanged.
 
-| AAT grade or status | Indicator |
-| --- | --- |
-| Distinction | Gold trophy |
-| Merit | Silver trophy |
-| Pass | Bronze trophy |
-| Below pass | Neutral result icon |
-| Awaiting result | Clock |
-| Pending | Dashed circle |
+### AAT assessments
 
-The design uses six columns on desktop, three on tablets and two on phones. Colours, spacing, breakpoints and print rules live in `styles.css`. The SVG monogram doubles as the site icon. The social sharing image and fonts are local files in `assets/`. DM Sans and Newsreader are distributed under the SIL Open Font License. Keep the licence files in `assets/fonts/` when redistributing.
+In the relevant `class="assessments"` list, put the percentage in the assessment's `<p>` and set `data-award` on its `<li>`. Use `<li data-award="silver">` for a merit, for example. Omit the attribute for a result without a trophy. For an assessment without a mark, omit the award and use `Pending` or `Awaiting result` in the paragraph.
+
+### Applied Computing
+
+In the `#applied-computing` dialog, add one row to the relevant year's `<tbody>` per module. Replace the bracketed text and set the award on the last cell.
+
+```html
+<tr>
+  <th scope="row">[Module name]</th>
+  <td>[Mark]</td>
+  <td data-award="[award]"></td>
+</tr>
+```
+
+Each year has its own expandable guide, all using the same `#degree-guide` template.
+
+| `data-award` | Icon | AAT | Applied Computing |
+| --- | --- | --- | --- |
+| `medal` | Bronze medal | — | Third |
+| `bronze` | Bronze trophy | Pass | 2:2 |
+| `silver` | Silver trophy | Merit | 2:1 |
+| `gold` | Gold trophy | Distinction | First |
+
+### Layout and assets
+
+The Level 4 grid uses six columns on desktop, three on tablets and two on phones. Colours, spacing, breakpoints and print rules live in `styles.css`. The SVG monogram doubles as the site icon. The social sharing image and fonts are local files in `assets/`. DM Sans and Newsreader are distributed under the SIL Open Font License. Keep the licence files in `assets/fonts/` when redistributing.
 
 ## Deploy with GitHub Pages
 

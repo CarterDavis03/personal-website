@@ -68,17 +68,17 @@
   <main>
     <section id="progress" aria-labelledby="progress-title" tabindex="-1">
       <h2 id="progress-title">AAT Level 4 Progress</h2>
-      <!-- Edit the result inside each <p>. Use a percentage, Awaiting result or Pending. -->
+      <!-- Set the mark in <p> and the award separately in the data-award attribute on <li>. -->
       <ul class="assessments" role="list">
-        <li>
+        <li data-award="gold">
           <h3>DAIF <span>Drafting and Interpreting Financial Statements</span></h3>
           <p>95%</p>
         </li>
-        <li>
+        <li data-award="gold">
           <h3>BNTA <span>Business Tax</span></h3>
           <p>92%</p>
         </li>
-        <li>
+        <li data-award="gold">
           <h3>CSFT <span>Cash and Financial Management</span></h3>
           <p>91%</p>
         </li>
@@ -105,9 +105,9 @@
         </summary>
         <div class="guide">
           <ul role="list">
-            <li class="bronze">Bronze <span>Pass</span></li>
-            <li class="silver">Silver <span>Merit</span></li>
-            <li class="gold">Gold <span>Distinction</span></li>
+            <li class="bronze"><svg aria-hidden="true"><use href="#trophy"/></svg>Bronze <span>Pass</span></li>
+            <li class="silver"><svg aria-hidden="true"><use href="#trophy"/></svg>Silver <span>Merit</span></li>
+            <li class="gold"><svg aria-hidden="true"><use href="#trophy"/></svg>Gold <span>Distinction</span></li>
           </ul>
         </div>
       </details>
@@ -136,12 +136,19 @@
           <button class="results-trigger" type="button" command="show-modal" commandfor="aat-level-3"
                   aria-haspopup="dialog" aria-label="View results for AAT Level 3"></button>
         </li>
-        <li>
+        <li class="qualification-with-results">
           <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
             <path d="M1 8.5 12 3l11 5.5L12 14 1 8.5ZM5 11v6c4 3 10 3 14 0v-6m4-2.5V16"/>
           </svg>
           <div><h3>BSc (Hons) Applied Computing</h3><p>University of the West of England (UWE)</p></div>
-          <span>First-Class</span>
+          <span class="qualification-award">
+            First-Class
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+              <path d="m9 6 6 6-6 6"/>
+            </svg>
+          </span>
+          <button class="results-trigger" type="button" command="show-modal" commandfor="applied-computing"
+                  aria-haspopup="dialog" aria-label="View results for Applied Computing"></button>
         </li>
       </ul>
     </section>
@@ -156,11 +163,11 @@
       </form>
       <h2 id="aat-level-3-title">AAT Level 3 Results</h2>
       <ul class="assessments" role="list">
-        <li>
+        <li data-award="gold">
           <h3>TPFB <span>Tax Processes for Businesses</span></h3>
           <p>91%</p>
         </li>
-        <li>
+        <li data-award="gold">
           <h3>FAPS <span>Financial Accounting: Preparing Financial Statements</span></h3>
           <p>93%</p>
         </li>
@@ -175,17 +182,77 @@
         </summary>
         <div class="guide">
           <ul role="list">
-            <li class="bronze">Bronze <span>Pass</span></li>
-            <li class="silver">Silver <span>Merit</span></li>
-            <li class="gold">Gold <span>Distinction</span></li>
+            <li class="bronze"><svg aria-hidden="true"><use href="#trophy"/></svg>Bronze <span>Pass</span></li>
+            <li class="silver"><svg aria-hidden="true"><use href="#trophy"/></svg>Silver <span>Merit</span></li>
+            <li class="gold"><svg aria-hidden="true"><use href="#trophy"/></svg>Gold <span>Distinction</span></li>
           </ul>
         </div>
       </details>
     </dialog>
+
+    <dialog class="results-dialog" id="applied-computing" aria-labelledby="applied-computing-title" closedby="any">
+      <form method="dialog">
+        <button class="results-close" aria-label="Close results" autofocus>
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M5 5l14 14M19 5 5 19"/>
+          </svg>
+        </button>
+      </form>
+      <h2 id="applied-computing-title">Applied Computing Results</h2>
+      <div class="degree-years">
+        <section class="degree-year" aria-labelledby="year-1">
+          <h3 id="year-1">Year 1</h3>
+          <table aria-labelledby="year-1">
+            <thead>
+              <tr><th scope="col">Module</th><th scope="col">Result</th><th scope="col">Award</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </section>
+        <section class="degree-year" aria-labelledby="year-2">
+          <h3 id="year-2">Year 2</h3>
+          <table aria-labelledby="year-2">
+            <thead>
+              <tr><th scope="col">Module</th><th scope="col">Result</th><th scope="col">Award</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </section>
+        <section class="degree-year" aria-labelledby="year-3">
+          <h3 id="year-3">Year 3</h3>
+          <table aria-labelledby="year-3">
+            <thead>
+              <tr><th scope="col">Module</th><th scope="col">Result</th><th scope="col">Award</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </section>
+      </div>
+    </dialog>
+
+    <template id="degree-guide">
+      <details>
+        <summary>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9.5"/><path d="M12 11v5m0-9v.25" stroke-width="2.2"/>
+          </svg>
+          Trophy guide
+          <svg class="icon chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="guide">
+          <ul role="list">
+            <li class="medal"><svg aria-hidden="true"><use href="#medal"/></svg>Medal <span>Third</span> <small>40–49.9%</small></li>
+            <li class="bronze"><svg aria-hidden="true"><use href="#trophy"/></svg>Bronze <span>2:2</span> <small>50–59.9%</small></li>
+            <li class="silver"><svg aria-hidden="true"><use href="#trophy"/></svg>Silver <span>2:1</span> <small>60–69%</small></li>
+            <li class="gold"><svg aria-hidden="true"><use href="#trophy"/></svg>Gold <span>First</span> <small>70%+</small></li>
+          </ul>
+        </div>
+      </details>
+    </template>
   </main>
   <footer>© Carter Davis <span>AATQB</span></footer>
 
-  <!-- Each assessment uses one of these icons, selected from the result by profile.js. -->
+  <!-- Shared symbols for results and trophy guides. -->
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <symbol id="trophy" viewBox="0 0 72 56">
       <defs>
@@ -200,6 +267,13 @@
       <path fill="#16120b" opacity=".17" d="M46 6h3c0 16-4 23-10 25-1.8 8 .2 10.4 4.6 11.4V45H36V29q8 0 10-23Z"/>
       <path fill="white" opacity=".3" d="M25 6h4q.4 15 3 19Q25 20 25 6Z"/>
       <path fill="currentColor" d="M22 4h28v2.5H22zm4 43h20v4H26z"/>
+    </symbol>
+    <symbol id="medal" viewBox="0 0 72 56" fill="currentColor">
+      <path d="M15 2h14l10 17-10 6Z" opacity=".7"/>
+      <path d="M43 2h14L43 25l-10-6Z"/>
+      <circle cx="36" cy="36" r="18"/>
+      <circle cx="36" cy="36" r="14.5" fill="none" stroke="#16120b" stroke-width="1.5" opacity=".35"/>
+      <path fill="#16120b" opacity=".7" d="m36 25 3.3 6.7 7.4 1.1-5.4 5.2 1.3 7.4-6.6-3.5-6.6 3.5 1.3-7.4-5.4-5.2 7.4-1.1Z"/>
     </symbol>
     <symbol id="recorded" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
       <circle cx="24" cy="24" r="18"/><path d="M18 18h12m-12 6h12m-12 6h8"/>

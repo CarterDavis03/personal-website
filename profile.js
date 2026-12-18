@@ -48,32 +48,33 @@ if (!("commandForElement" in HTMLButtonElement.prototype)) {
   }
 }
 
-function trophyTier(score) {
-  if (score >= 90) return "gold";
-  if (score >= 80) return "silver";
-  if (score >= 70) return "bronze";
-  return "";
-}
+const awardNames = {
+  medal: "bronze medal",
+  bronze: "bronze trophy",
+  silver: "silver trophy",
+  gold: "gold trophy"
+};
 
-for (const assessment of document.querySelectorAll(".assessments li")) {
-  const result = assessment.querySelector("p");
+// An award is chosen for each result independently of its mark.
+for (const item of document.querySelectorAll(".assessments li, .degree-year td[data-award]")) {
+  const result = item.querySelector("p") || item;
+  const tier = item.dataset.award;
   const label = result.textContent.trim();
-  const score = /^\d+(?:\.\d+)?%$/.test(label) ? parseFloat(label) : NaN;
-  let symbol = label === "Awaiting result" ? "waiting" : "pending";
+  let symbol = "recorded";
 
-  if (score >= 0 && score <= 100) {
-    assessment.classList.add("scored");
-    const tier = trophyTier(score);
-    if (tier) {
-      assessment.classList.add(tier);
-      symbol = "trophy";
-      const description = document.createElement("span");
-      description.className = "visually-hidden";
-      description.textContent = ", " + tier + " trophy";
-      result.append(description);
-    } else {
-      symbol = "recorded";
-    }
+  if (Object.hasOwn(awardNames, tier)) {
+    item.classList.add(tier, "scored");
+    symbol = tier === "medal" ? "medal" : "trophy";
+    const description = document.createElement("span");
+    description.className = "visually-hidden";
+    description.textContent = (result === item ? "" : ", ") + awardNames[tier];
+    result.append(description);
+  } else if (label === "Awaiting result") {
+    symbol = "waiting";
+  } else if (label === "Pending") {
+    symbol = "pending";
+  } else {
+    item.classList.add("scored");
   }
 
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
@@ -81,5 +82,15 @@ for (const assessment of document.querySelectorAll(".assessments li")) {
   svg.setAttribute("aria-hidden", "true");
   use.setAttribute("href", "#" + symbol);
   svg.append(use);
-  assessment.prepend(svg);
+  item.prepend(svg);
+}
+
+// Give each year its own disclosure while keeping the degree scale in one place.
+const degreeGuide = document.getElementById("degree-guide");
+for (const year of document.querySelectorAll(".degree-year")) {
+  year.append(degreeGuide.content.cloneNode(true));
+  const guide = year.querySelector("details");
+  guide.addEventListener("toggle", () => {
+    if (guide.open) guide.scrollIntoView({ block: "nearest" });
+  });
 }
