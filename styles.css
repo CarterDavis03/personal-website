@@ -67,15 +67,6 @@ a, button, summary { -webkit-tap-highlight-color: transparent; }
 .profile {
   position: relative;
   padding: clamp(2.5rem, 6vh, 4.75rem) 1rem 0;
-  isolation: isolate;
-}
-.profile::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0 0 -15%;
-  background: center / 100% 100% no-repeat url("assets/engraving.svg");
-  pointer-events: none;
 }
 .brand {
   display: flex;
@@ -104,7 +95,20 @@ h1 span {
   vertical-align: .42em;
   margin-left: -.32em;
 }
-.role { font-size: 1.55rem; letter-spacing: .015em; }
+.role {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 8vw, 8rem);
+  margin-inline: -1rem;
+  font-size: 1.55rem;
+  letter-spacing: .015em;
+}
+.role::before, .role::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--gold);
+}
 .location, .actions, .actions > *, summary {
   display: flex;
   align-items: center;
@@ -293,18 +297,11 @@ footer span { font-size: .85em; letter-spacing: .08em; margin-left: .2em; }
   .assessments { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 2.4rem; }
   .assessments li:nth-child(4)::before { display: none; }
   .assessments h3 span { max-width: 12rem; }
-  .profile::before { background-size: 120% 100%; }
   .qualifications ul { padding-inline: .9rem; }
 }
 
 @media (max-width: 40rem) {
   .profile { padding-top: 2.25rem; }
-  .profile::before {
-    background-size: 100% 64%;
-    background-position: center 12%;
-    opacity: .8;
-    mask-image: linear-gradient(to right, black, transparent 25% 75%, black);
-  }
   .brand { gap: 1rem; }
   .brand img { width: 3.2rem; height: auto; }
   .brand::before, .brand::after { width: 3rem; }
@@ -353,8 +350,9 @@ footer span { font-size: .85em; letter-spacing: .08em; margin-left: .2em; }
     --line: #aaa;
     font-size: 10pt;
   }
-  .actions, #notice, .brand, .profile::before, details, footer, .assessments svg { display: none; }
+  .actions, #notice, .brand, .role::before, .role::after, details, footer, .assessments svg { display: none; }
   .profile { padding: 0; }
+  .role { display: block; margin: 0; }
   main { width: 100%; }
   h1 { font-size: 3.5rem; }
   section, .qualifications { margin-top: 2.5rem; }

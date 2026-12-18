@@ -37,7 +37,7 @@ All published files and contact details will be public. Check the PDF for inform
 | Awaiting result | Clock |
 | Pending | Dashed circle |
 
-The design uses six columns on desktop, three on tablets and two on phones. Colours, spacing, breakpoints and print rules live in `styles.css`. The SVG monogram doubles as the site icon. The line artwork and fonts are local files in `assets/`. DM Sans and Newsreader are distributed under the SIL Open Font License. Keep the licence files in `assets/fonts/` when redistributing.
+The design uses six columns on desktop, three on tablets and two on phones. Colours, spacing, breakpoints and print rules live in `styles.css`. The SVG monogram doubles as the site icon. The social sharing image and fonts are local files in `assets/`. DM Sans and Newsreader are distributed under the SIL Open Font License. Keep the licence files in `assets/fonts/` when redistributing.
 
 ## Deploy with GitHub Pages
 
