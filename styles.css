@@ -241,7 +241,7 @@ summary {
 summary::-webkit-details-marker { display: none; }
 summary:hover { color: var(--white); }
 .chevron { width: 1.1em; }
-[open] .chevron { transform: rotate(180deg); }
+details[open] .chevron { transform: rotate(180deg); }
 .guide {
   margin: .8rem auto 0;
   width: min(100%, 30rem);
@@ -305,7 +305,8 @@ summary:hover { color: var(--white); }
 .results-dialog {
   width: min(34rem, 92%);
   max-width: none;
-  padding: 3.25rem clamp(.5rem, 3vw, 2rem) 2.25rem;
+  max-height: calc(100% - 1.25rem);
+  padding: 3.25rem clamp(.5rem, 3vw, 2rem) 1.25rem;
   border: 1px solid #494a4d;
   border-radius: .85rem;
   background: var(--page);
@@ -320,7 +321,7 @@ summary:hover { color: var(--white); }
 .results-dialog h2 { font-size: clamp(1.5rem, 5.5vw, 2.1rem); gap: 1rem; }
 .results-dialog .assessments {
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  margin: 1.75rem 0 0;
+  margin: 1.75rem 0 1rem;
 }
 .results-dialog .assessments li { padding-inline: .5rem; }
 .results-dialog .assessments h3 span { max-width: none; }
@@ -402,7 +403,7 @@ footer span { font-size: .85em; letter-spacing: .08em; margin-left: .2em; }
 @media (max-height: 25rem) {
   .results-dialog { padding-block: 1.5rem 1rem; }
   .results-dialog h2 { margin-inline: 2.5rem; font-size: 1.65rem; }
-  .results-dialog .assessments { margin-top: .9rem; }
+  .results-dialog .assessments { margin-block: .6rem .25rem; }
 }
 
 @media print {
