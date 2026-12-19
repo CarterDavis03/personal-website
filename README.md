@@ -12,6 +12,10 @@ python3 -m http.server 3000 --bind 127.0.0.1
 
 Visit <http://127.0.0.1:3000/> and refresh after saving changes. On Windows you can use `py -m http.server 3000 --bind 127.0.0.1`. Press Ctrl+C in the terminal to stop the server.
 
+## Compare primary colours
+
+Open the homepage with `?colour=aqua`, `?colour=cornflower`, `?colour=lavender`, `?colour=coral` or `?colour=pistachio`. The homepage without a query parameter uses the original gold.
+
 ## Before publishing
 
 1. Edit the `contact` object at the top of `profile.js`. Keep the quotation marks.

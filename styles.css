@@ -16,9 +16,25 @@
   --page: #191a1c;
   --white: #f7f5ef;
   --muted: #b7b8bc;
-  --gold: #e3c389;
+  --primary: #e3c389;
+  --primary-divider: #997e55;
+  --primary-focus: #ffe4b3;
+  --primary-hover: #f1d39e;
   --line: #393a3c;
   --display: Newsreader, Georgia, serif;
+}
+
+@media screen {
+  :root[data-colour] {
+    --primary-divider: color-mix(in srgb, var(--primary) 65%, var(--page));
+    --primary-focus: color-mix(in srgb, var(--primary), white 35%);
+    --primary-hover: color-mix(in srgb, var(--primary), white 22%);
+  }
+  :root[data-colour="aqua"] { --primary: #59e5e0; }
+  :root[data-colour="cornflower"] { --primary: #83b9ff; }
+  :root[data-colour="lavender"] { --primary: #c8a9ff; }
+  :root[data-colour="coral"] { --primary: #ffa486; }
+  :root[data-colour="pistachio"] { --primary: #a9db82; }
 }
 
 * { box-sizing: border-box; }
@@ -32,7 +48,7 @@ body {
 h1, h2, h3, p, ul { margin: 0; }
 ul { list-style: none; padding: 0; }
 a, button, summary { -webkit-tap-highlight-color: transparent; }
-:focus-visible { outline: 3px solid #ffe4b3; outline-offset: 5px; }
+:focus-visible { outline: 3px solid var(--primary-focus); outline-offset: 5px; }
 .skip:not(:focus), .visually-hidden, .symbols {
   position: absolute;
   width: 1px;
@@ -78,9 +94,19 @@ a, button, summary { -webkit-tap-highlight-color: transparent; }
   content: "";
   width: 4.4rem;
   height: 1px;
-  background: linear-gradient(to right, transparent, #997e55);
+  background: linear-gradient(to right, transparent, var(--primary-divider));
 }
 .brand::after { transform: rotate(180deg); }
+.monogram {
+  width: 65px;
+  height: 52px;
+  background: var(--primary);
+  mask: url("assets/monogram.svg") center / contain no-repeat;
+  forced-color-adjust: none;
+}
+@media (forced-colors: active) {
+  .monogram { background: CanvasText; }
+}
 h1 {
   font: 400 clamp(4rem, 7.5vw, 6.75rem)/1.02 var(--display);
   letter-spacing: -.038em;
@@ -89,7 +115,7 @@ h1 {
 }
 h1 span {
   display: inline-block;
-  color: var(--gold);
+  color: var(--primary);
   font: 500 .205em/1.1 "DM Sans", Arial, sans-serif;
   letter-spacing: .09em;
   vertical-align: .42em;
@@ -107,7 +133,7 @@ h1 span {
   content: "";
   flex: 1;
   height: 1px;
-  background: var(--gold);
+  background: var(--primary);
 }
 .location, .actions, .actions > *, summary {
   display: flex;
@@ -120,7 +146,7 @@ h1 span {
   margin-top: .42rem;
   font-size: .98rem;
 }
-.location .icon { color: var(--gold); width: 1.1em; }
+.location .icon { color: var(--primary); width: 1.1em; }
 .actions {
   gap: .95rem;
   margin-top: 2.15rem;
@@ -140,8 +166,8 @@ h1 span {
 }
 .actions [aria-disabled] { cursor: default; }
 .actions > :hover { background: #262728; border-color: var(--muted); }
-#cv { min-width: 11.35rem; color: #211e19; background: var(--gold); border-color: var(--gold); }
-#cv:hover { background: #f1d39e; }
+#cv { min-width: 11.35rem; color: #211e19; background: var(--primary); border-color: var(--primary); }
+#cv:hover { background: var(--primary-hover); }
 #notice {
   color: var(--muted);
   font-size: .9rem;
@@ -272,13 +298,13 @@ details[open] .chevron { transform: rotate(180deg); }
 .qualifications li + li { border-top: 1px solid var(--line); }
 .qualifications .icon {
   font-size: 1.35rem;
-  color: var(--gold);
+  color: var(--primary);
   stroke-width: 1.4;
 }
 .qualifications h3 { font-weight: 500; font-size: 1.125rem; }
 .qualifications p, footer { color: var(--muted); font-size: .94rem; }
 .qualifications p { margin-top: .15rem; }
-.qualifications span { color: var(--gold); }
+.qualifications span { color: var(--primary); }
 .qualification-with-results { position: relative; }
 .qualification-award { display: flex; align-items: center; gap: .35rem; }
 .qualification-award .icon { font-size: 1em; stroke-width: 1.8; }
@@ -350,7 +376,7 @@ details[open] .chevron { transform: rotate(180deg); }
   display: flex;
   align-items: center;
   height: 44px;
-  color: var(--gold);
+  color: var(--primary);
   font-size: 1.1rem;
   font-weight: 550;
 }
@@ -392,7 +418,7 @@ footer span { font-size: .85em; letter-spacing: .08em; margin-left: .2em; }
 @media (max-width: 40rem) {
   .profile { padding-top: 2.25rem; }
   .brand { gap: 1rem; }
-  .brand img { width: 3.2rem; height: auto; }
+  .monogram { width: 3.2rem; height: auto; aspect-ratio: 65 / 52; }
   .brand::before, .brand::after { width: 3rem; }
   h1 { font-size: clamp(2.4rem, 12.6vw, 4rem); margin: .7em 0 .15em; }
   h1 span { font-size: .265em; }
@@ -450,7 +476,7 @@ footer span { font-size: .85em; letter-spacing: .08em; margin-left: .2em; }
     color-scheme: light;
     --white: #141414;
     --muted: #363636;
-    --gold: #614622;
+    --primary: #614622;
     --page: white;
     --line: #aaa;
     font-size: 10pt;

@@ -1,3 +1,9 @@
+// Apply an optional accent colour for comparison.
+const colour = new URLSearchParams(window.location.search).get("colour");
+if (["aqua", "cornflower", "lavender", "coral", "pistachio"].includes(colour)) {
+  document.documentElement.dataset.colour = colour;
+}
+
 // Supply a full LinkedIn URL, a relative PDF path and a plain email address.
 // Leave an entry empty to display a short availability notice when selected.
 const contact = {
