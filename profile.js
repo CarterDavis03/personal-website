@@ -1,9 +1,9 @@
 // Supply a full LinkedIn URL, a relative PDF path and a plain email address.
 // Leave an entry empty to display a short availability notice when selected.
 const contact = {
-  linkedin: "",
-  cv: "",
-  email: ""
+  linkedin: "https://www.linkedin.com/in/carterdavis03/",
+  cv: "assets/Carter-Davis-CV.pdf",
+  email: "carterdavis1928@gmail.com"
 };
 
 const messages = {
