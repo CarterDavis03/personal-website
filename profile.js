@@ -1,6 +1,6 @@
 // Apply an optional accent colour for comparison.
 const colour = new URLSearchParams(window.location.search).get("colour");
-if (["aqua", "cornflower", "lavender", "coral", "pistachio"].includes(colour)) {
+if (["aqua", "cornflower", "lavender", "coral", "pistachio", "dark-teal"].includes(colour)) {
   document.documentElement.dataset.colour = colour;
 }
 

@@ -14,7 +14,7 @@ Visit <http://127.0.0.1:3000/> and refresh after saving changes. On Windows you 
 
 ## Compare primary colours
 
-Open the homepage with `?colour=aqua`, `?colour=cornflower`, `?colour=lavender`, `?colour=coral` or `?colour=pistachio`. The homepage without a query parameter uses the original gold.
+Open the homepage with `?colour=aqua`, `?colour=cornflower`, `?colour=lavender`, `?colour=coral`, `?colour=pistachio` or `?colour=dark-teal`. The homepage without a query parameter uses the original gold.
 
 ## Before publishing
 

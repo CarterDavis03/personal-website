@@ -17,9 +17,12 @@
   --white: #f7f5ef;
   --muted: #b7b8bc;
   --primary: #e3c389;
+  --primary-text: var(--primary);
   --primary-divider: #997e55;
   --primary-focus: #ffe4b3;
   --primary-hover: #f1d39e;
+  --primary-button-text: #211e19;
+  --primary-button-border: var(--primary);
   --line: #393a3c;
   --display: Newsreader, Georgia, serif;
 }
@@ -35,6 +38,13 @@
   :root[data-colour="lavender"] { --primary: #c8a9ff; }
   :root[data-colour="coral"] { --primary: #ffa486; }
   :root[data-colour="pistachio"] { --primary: #a9db82; }
+  :root[data-colour="dark-teal"] {
+    --primary: #006c67;
+    --primary-text: #46a69a;
+    --primary-hover: #08766f;
+    --primary-button-text: var(--white);
+    --primary-button-border: #368e85;
+  }
 }
 
 * { box-sizing: border-box; }
@@ -115,7 +125,7 @@ h1 {
 }
 h1 span {
   display: inline-block;
-  color: var(--primary);
+  color: var(--primary-text);
   font: 500 .205em/1.1 "DM Sans", Arial, sans-serif;
   letter-spacing: .09em;
   vertical-align: .42em;
@@ -146,7 +156,7 @@ h1 span {
   margin-top: .42rem;
   font-size: .98rem;
 }
-.location .icon { color: var(--primary); width: 1.1em; }
+.location .icon { color: var(--primary-text); width: 1.1em; }
 .actions {
   gap: .95rem;
   margin-top: 2.15rem;
@@ -166,7 +176,12 @@ h1 span {
 }
 .actions [aria-disabled] { cursor: default; }
 .actions > :hover { background: #262728; border-color: var(--muted); }
-#cv { min-width: 11.35rem; color: #211e19; background: var(--primary); border-color: var(--primary); }
+#cv {
+  min-width: 11.35rem;
+  color: var(--primary-button-text);
+  background: var(--primary);
+  border-color: var(--primary-button-border);
+}
 #cv:hover { background: var(--primary-hover); }
 #notice {
   color: var(--muted);
@@ -298,13 +313,13 @@ details[open] .chevron { transform: rotate(180deg); }
 .qualifications li + li { border-top: 1px solid var(--line); }
 .qualifications .icon {
   font-size: 1.35rem;
-  color: var(--primary);
+  color: var(--primary-text);
   stroke-width: 1.4;
 }
 .qualifications h3 { font-weight: 500; font-size: 1.125rem; }
 .qualifications p, footer { color: var(--muted); font-size: .94rem; }
 .qualifications p { margin-top: .15rem; }
-.qualifications span { color: var(--primary); }
+.qualifications span { color: var(--primary-text); }
 .qualification-with-results { position: relative; }
 .qualification-award { display: flex; align-items: center; gap: .35rem; }
 .qualification-award .icon { font-size: 1em; stroke-width: 1.8; }
@@ -376,7 +391,7 @@ details[open] .chevron { transform: rotate(180deg); }
   display: flex;
   align-items: center;
   height: 44px;
-  color: var(--primary);
+  color: var(--primary-text);
   font-size: 1.1rem;
   font-weight: 550;
 }
