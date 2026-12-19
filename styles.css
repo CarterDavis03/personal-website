@@ -16,7 +16,9 @@
   --page: #191a1c;
   --white: #f7f5ef;
   --muted: #b7b8bc;
-  --primary: #e3c389;
+  --original-gold: #e3c389;
+  --primary: var(--original-gold);
+  --monogram: var(--primary);
   --primary-text: var(--primary);
   --primary-divider: #997e55;
   --primary-focus: #ffe4b3;
@@ -28,10 +30,15 @@
 }
 
 @media screen {
-  :root[data-colour] {
+  :root:where([data-colour]:not([data-colour="gold"])) {
     --primary-divider: color-mix(in srgb, var(--primary) 65%, var(--page));
     --primary-focus: color-mix(in srgb, var(--primary), white 35%);
     --primary-hover: color-mix(in srgb, var(--primary), white 22%);
+  }
+  :root[data-colour="white"] {
+    --primary: #fff;
+    --monogram: var(--original-gold);
+    --primary-hover: #e3e3e3;
   }
   :root[data-colour="aqua"] { --primary: #59e5e0; }
   :root[data-colour="cornflower"] { --primary: #83b9ff; }
@@ -110,7 +117,7 @@ a, button, summary { -webkit-tap-highlight-color: transparent; }
 .monogram {
   width: 65px;
   height: 52px;
-  background: var(--primary);
+  background: var(--monogram);
   mask: url("assets/monogram.svg") center / contain no-repeat;
   forced-color-adjust: none;
 }
