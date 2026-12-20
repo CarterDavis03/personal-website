@@ -421,7 +421,6 @@ footer span { font-size: .85em; letter-spacing: .08em; margin-left: .2em; }
   h2 { font-size: clamp(1.48rem, 6.7vw, 2rem); gap: .85rem; }
   .assessments { margin: 1.8rem 0 .9rem; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 2rem; }
   .assessments li:nth-child(odd)::before { display: none; }
-  #progress .assessments li:last-child { grid-column: 1 / -1; }
   .assessments svg { width: 3.6rem; height: 2.7rem; margin-bottom: .6rem; }
   .assessments h3 { font-size: 1rem; }
   .assessments h3 span { margin: .25rem 0 .6rem; font-size: .85rem; }
@@ -434,6 +433,46 @@ footer span { font-size: .85em; letter-spacing: .08em; margin-left: .2em; }
   .qualifications p, .qualifications span { font-size: .9rem; }
   .qualifications span { grid-column: 2; }
   footer { margin-top: 1.5rem; }
+}
+
+/* Level 4 progress on phones: award, assessment and result. */
+@media screen and (max-width: 40rem) {
+  #progress .assessments {
+    display: block;
+    max-width: 32rem;
+    margin: .65rem auto .5rem;
+  }
+  #progress .assessments li {
+    display: grid;
+    grid-template-columns: clamp(2.25rem, 10vw, 3.1rem) minmax(0, 1fr) clamp(4.8rem, 21vw, 7.5rem);
+    gap: clamp(.5rem, 3vw, 1.2rem);
+    padding: 1.05rem .2rem;
+    text-align: left;
+  }
+  #progress .assessments li + li { border-top: 1px solid var(--line); }
+  #progress .assessments li::before { display: none; }
+  #progress .assessments svg {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1.29;
+    margin: 0;
+  }
+  #progress .assessments h3 { grid-column: 2; }
+  #progress .assessments h3 span {
+    max-width: none;
+    margin: .2rem 0 0;
+    line-height: 1.35;
+    text-wrap: pretty;
+    overflow-wrap: anywhere;
+  }
+  #progress .assessments p {
+    margin: 0;
+    text-align: right;
+    font-size: .92rem;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+  #progress .scored p { font-size: 1.65rem; }
 }
 
 @media (max-width: 20rem) {
@@ -450,6 +489,10 @@ footer span { font-size: .85em; letter-spacing: .08em; margin-left: .2em; }
   .degree-years { margin-block: 0 -.5rem; }
   .results-dialog h2 { margin-inline: 2.5rem; font-size: 1.65rem; }
   .results-dialog .assessments { margin-block: .6rem .25rem; }
+}
+
+@media print and (max-width: 40rem) {
+  #progress .assessments li:last-child { grid-column: 1 / -1; }
 }
 
 @media print {

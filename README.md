@@ -57,7 +57,7 @@ Each year has its own expandable guide, all using the same `#degree-guide` templ
 
 ### Layout and assets
 
-The Level 4 Diploma grid uses five columns on desktop, three on tablets and two on phones. Colours, spacing, breakpoints and print rules live in `styles.css`. The SVG monogram doubles as the site icon. The social sharing image and fonts are local files in `assets/`. DM Sans and Newsreader are distributed under the SIL Open Font License. Keep the licence files in `assets/fonts/` when redistributing.
+The Level 4 Diploma grid uses five columns on desktop and three on tablets. On phones (up to 40rem wide), each assessment has its own row with the award or status icon on the left and the result on the right. Colours, spacing, breakpoints and print rules live in `styles.css`. The SVG monogram doubles as the site icon. The social sharing image and fonts are local files in `assets/`. DM Sans and Newsreader are distributed under the SIL Open Font License. Keep the licence files in `assets/fonts/` when redistributing.
 
 ## Deploy with GitHub Pages
 
