@@ -71,7 +71,7 @@ for (const item of document.querySelectorAll(".assessments li, .degree-year td[d
     result.append(description);
   } else if (label === "Awaiting result") {
     symbol = "waiting";
-  } else if (label === "Pending") {
+  } else if (label === "Pending" || item.dataset.status === "pending") {
     symbol = "pending";
   } else {
     item.classList.add("scored");

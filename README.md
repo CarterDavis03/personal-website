@@ -25,12 +25,14 @@ All published files and contact details will be public. Check the PDF for inform
 ## Update the profile
 
 - In `index.html`, edit the profile header, qualifications and footer. Update the title, description and sharing text in the document head if your details change.
-- In `index.html`, the Level 4 results are in the `#progress` section. The Level 3 results are in the `#aat-level-3` dialog, which opens when you select the Certificate in Bookkeeping row.
+- The Level 4 Diploma row links back to `#progress`. The End-Point Assessment and Level 3 rows open the `#aat-level-4-epa` and `#aat-level-3` dialogs respectively.
 - Set the displayed mark and the award separately. Changing the percentage alone leaves the award unchanged.
 
 ### AAT assessments
 
 In the relevant `class="assessments"` list, put the percentage in the assessment's `<p>` and set `data-award` on its `<li>`. Use `<li data-award="silver">` for a merit, for example. Omit the attribute for a result without a trophy. For an assessment without a mark, omit the award and use `Pending` or `Awaiting result` in the paragraph.
+
+For a planned sitting, set `data-status="pending"` on the assessment and keep the visible date and the `<time datetime="YYYY-MM-DD">` value in sync. After sitting the assessment, remove `data-status` and replace the paragraph contents with `Awaiting result`.
 
 ### Applied Computing
 
@@ -55,7 +57,7 @@ Each year has its own expandable guide, all using the same `#degree-guide` templ
 
 ### Layout and assets
 
-The Level 4 grid uses six columns on desktop, three on tablets and two on phones. Colours, spacing, breakpoints and print rules live in `styles.css`. The SVG monogram doubles as the site icon. The social sharing image and fonts are local files in `assets/`. DM Sans and Newsreader are distributed under the SIL Open Font License. Keep the licence files in `assets/fonts/` when redistributing.
+The Level 4 Diploma grid uses five columns on desktop, three on tablets and two on phones. Colours, spacing, breakpoints and print rules live in `styles.css`. The SVG monogram doubles as the site icon. The social sharing image and fonts are local files in `assets/`. DM Sans and Newsreader are distributed under the SIL Open Font License. Keep the licence files in `assets/fonts/` when redistributing.
 
 ## Deploy with GitHub Pages
 
