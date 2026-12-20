@@ -153,6 +153,7 @@ h1 span {
 /* Assessment results */
 main, footer { width: min(86%, 73rem); margin-inline: auto; }
 section { margin-top: clamp(4rem, 8vh, 6rem); }
+#progress { scroll-margin-top: 2rem; }
 #progress:focus { outline: none; }
 h2 {
   display: flex;
@@ -172,7 +173,7 @@ h2::before, h2::after {
 .assessments {
   margin: 2.5rem 0 1.35rem;
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
 }
 .assessments li {
   display: flex;
@@ -221,6 +222,7 @@ h2::before, h2::after {
   font-weight: 500;
   font-size: .98rem;
 }
+.assessments time { display: block; color: var(--white); }
 .scored p {
   color: var(--award, var(--white));
   font-size: 2rem;
@@ -383,10 +385,16 @@ footer span { font-size: .85em; letter-spacing: .08em; margin-left: .2em; }
 }
 
 @media (max-width: 61rem) {
-  .assessments { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 2.4rem; }
-  .assessments li:nth-child(4)::before { display: none; }
   .assessments h3 span { max-width: 12rem; }
   .qualifications ul { padding-inline: .9rem; }
+}
+
+/* Centre the last two Level 4 assessments under the first three. */
+@media screen and (40rem < width <= 61rem) {
+  #progress .assessments { grid-template-columns: repeat(6, minmax(0, 1fr)); row-gap: 2.4rem; }
+  #progress .assessments li { grid-column: span 2; }
+  #progress .assessments li:nth-child(4) { grid-column: 2 / span 2; }
+  #progress .assessments li:nth-child(4)::before { display: none; }
 }
 
 @media (max-width: 40rem) {
@@ -413,7 +421,7 @@ footer span { font-size: .85em; letter-spacing: .08em; margin-left: .2em; }
   h2 { font-size: clamp(1.48rem, 6.7vw, 2rem); gap: .85rem; }
   .assessments { margin: 1.8rem 0 .9rem; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 2rem; }
   .assessments li:nth-child(odd)::before { display: none; }
-  .assessments li:nth-child(4)::before { display: block; }
+  #progress .assessments li:last-child { grid-column: 1 / -1; }
   .assessments svg { width: 3.6rem; height: 2.7rem; margin-bottom: .6rem; }
   .assessments h3 { font-size: 1rem; }
   .assessments h3 span { margin: .25rem 0 .6rem; font-size: .85rem; }
