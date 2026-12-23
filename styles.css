@@ -484,8 +484,10 @@ footer span { font-size: .85em; letter-spacing: .08em; margin-left: .2em; }
     text-wrap: balance;
   }
   #progress .scored p { font-size: 1.65rem; }
-  #progress .countdown { grid-column: 2; grid-template-columns: auto auto; justify-content: start; }
-  #progress .countdown span + span { margin-left: 1rem; padding-left: 1rem; }
+  #progress li:has(.countdown:not([hidden])) { row-gap: .35rem; }
+  #progress li:has(.countdown:not([hidden])) :is(svg, h3) { grid-row: span 2; align-self: center; }
+  #progress .countdown { grid-column: 3; grid-template-columns: auto auto; justify-content: end; }
+  #progress .countdown span + span { margin-left: .5rem; padding-left: .5rem; }
 }
 
 @media (max-width: 20rem) {
