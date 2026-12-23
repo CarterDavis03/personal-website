@@ -34,6 +34,8 @@ In the relevant `class="assessments"` list, put the percentage in the assessment
 
 For a planned sitting, set `data-status="pending"` on the assessment and keep the visible date and the `<time datetime="YYYY-MM-DD">` value in sync. After sitting the assessment, remove `data-status` and replace the paragraph contents with `Awaiting result`.
 
+To show a countdown under `Awaiting result`, add a `class="countdown"` block after the paragraph, as in the AMAC entry, and set `data-until` to the date and time in UTC. It shows days and hours (rounded up), then changes the paragraph to `Results Due` when the time passes. Once you have the mark, delete the countdown block and set the percentage and award.
+
 ### Applied Computing
 
 In the `#applied-computing` dialog, add one row to the relevant year's `<tbody>` per module. Replace the bracketed text and set the award on the last cell.

@@ -85,6 +85,30 @@ for (const item of document.querySelectorAll(".assessments li, .degree-year td[d
   item.prepend(svg);
 }
 
+// Count down in days and hours, rounding up so the final hour reads 1 hour.
+for (const timer of document.querySelectorAll(".countdown")) {
+  const until = Date.parse(timer.dataset.until);
+  let interval;
+  const update = () => {
+    const hours = Math.ceil((until - Date.now()) / 3600000);
+    if (hours <= 0) {
+      clearInterval(interval);
+      timer.closest("li").querySelector("p").textContent = "Results Due";
+      timer.remove();
+      return;
+    }
+    const parts = [[Math.floor(hours / 24), "day"], [hours % 24, "hour"]];
+    parts.forEach(([value, unit], index) => {
+      const part = timer.children[index];
+      part.querySelector("b").textContent = value;
+      part.querySelector("i").textContent = value === 1 ? unit : unit + "s";
+    });
+    timer.hidden = false;
+  };
+  interval = setInterval(update, 1000);
+  update();
+}
+
 // Give each year its own disclosure while keeping the degree scale in one place.
 const degreeGuide = document.getElementById("degree-guide");
 for (const year of document.querySelectorAll(".degree-year")) {
