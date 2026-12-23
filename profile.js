@@ -85,6 +85,26 @@ for (const item of document.querySelectorAll(".assessments li, .degree-year td[d
   item.prepend(svg);
 }
 
+// Count down in whole days, rounding up so the last day reads "1 Day".
+for (const timer of document.querySelectorAll(".countdown")) {
+  const until = Date.parse(timer.dataset.until);
+  let interval;
+  const update = () => {
+    const days = Math.ceil((until - Date.now()) / 86400000);
+    if (days <= 0) {
+      clearInterval(interval);
+      timer.closest("li").querySelector("p").textContent = "Results Due";
+      timer.remove();
+      return;
+    }
+    timer.querySelector("b").textContent = days;
+    timer.querySelector("span").textContent = days === 1 ? "Day" : "Days";
+    timer.hidden = false;
+  };
+  interval = setInterval(update, 1000);
+  update();
+}
+
 // Give each year its own disclosure while keeping the degree scale in one place.
 const degreeGuide = document.getElementById("degree-guide");
 for (const year of document.querySelectorAll(".degree-year")) {
